@@ -2,6 +2,15 @@
 
 Demostración de un CRUD en memoria con AngularJS, Express y Bootstrap. Las contraseñas ingresadas en nuevos contactos se cifran en el navegador mediante AES-GCM de Web Crypto.
 
+## Tecnologías relevantes
+
+- **AngularJS LTS (`@brickhouse-tech/angular-lts@^1.10.16`)**
+- **Node.js `>=22`** y **Express `^5.3.0`**
+- **Web Crypto API** (`crypto.subtle` con **AES-GCM** en el navegador)
+- **Helmet `^9.0.0`** (cabeceras de seguridad HTTP) y **Morgan `^1.12.1`** (logging HTTP)
+- **Bootstrap `^5.3.9`**
+- **Nodemon `^3.1.14`** y ejecutor de pruebas nativo `node --test`
+
 ## Requisitos
 
 - Node.js 22 o posterior
