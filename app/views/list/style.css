@@ -1,72 +1,19 @@
-/* Configuracion general */
-* { box-sizing: border-box; }
-body { overflow-x: hidden; }
-ul { list-style-type: none; }
-a, a:link, a:visited, a:active, a:hover { text-decoration:none; }
-
-/* Configuracion */
-.box { width: 100%; height: 100%; }
-.list-container { background-color: rgb(170, 217, 233); padding: 10px;
-    border-radius: 3%; height: 380px; }
-
-ul.contact-list { margin: 0; padding: 10px; height: 100%; width: 33.33%;
-    color: black; float: left; }
-
-li.contact-list { padding: 10px; background-color: rgb(170, 217, 233); height: 100%; }
-
-li.contact-list, .card a { border-radius: 3%; }
-.card { padding: 5px; height: 100%; width: 100%; }
-.card .first-letter { font-size: large; height: 10%; width: 100%; }
-.card img { width: 100%; height: 50%; border-radius: 3% 3% 0% 0%; }
-.card .list-info { margin: 0; padding: 10px; height: 40%; width: 100%;
-    background-color: rgb(204, 204, 206); border-radius: 0% 0% 3% 3%; }
-
-.card .list-info-name { height: 40%; }
-.card ul { margin: 0; padding: 0; height: 60%; }
-.card li { height: 50%; }
-.card a {
-    background-color: rgb(35, 77, 155); display: block;
-    height: 80%;  color: white; text-align: center; }
-
-.card a:hover { background-color: rgb(63, 91, 182); }
-
-/* Responsive */
-@media (max-width: 1200px) {
-    .box { width: 80%; padding-left: 200px;}
+body {
+  min-width: 320px;
+  background: #f5f7fb;
+  color: #172033;
 }
-/* Responsive */
-@media (max-width: 900px) {
-    .box { width: 90%; padding-left: 100px;}
-}
-@media (max-width: 690px) {
-    .box { position: relative; height: 700px; width: 100%; padding-left: 0; }
-    .list-container { width: 50%; height: 100%; position: absolute;
-        top: 50%; left: 50%; transform: translate(-50%, -50%); }
 
-    ul.contact-list { width: 100%; height: 33.33%; float: bottom; }
-    .card { display: flex; flex-direction: column;
-        justify-content: center; align-items: center;
-        width: 100%; height: 100%; }
+.card {
+  border-color: #e2e8f0;
+}
 
-    .card img { width: 100%; height: 40%; }
-    .card .list-info { height: auto; }
-    .card .list-info-name { height: auto; font-size: 100%; }
-    .card ul { height: auto; }
-    .card a { font-size: 80%; }
+.contact-avatar {
+  width: 4rem;
+  height: 4rem;
+  flex: 0 0 auto;
 }
-@media (max-width: 500px) {
-    .list-container { width: 60%; }
-}
-@media (max-width: 340px) {
-    .list-container { width: 100%; }
-}
-@media (max-width: 240px) {
-    .card img { width: 100%; }
-    .card .list-info { padding: 5px; height: 100%; }
-    .card .list-info-name { height: 65%; font-size: 70%; }
-    .card a { font-size: 50%; }
-}
-@media (max-width: 190px) {
-    .card .list-info-name { font-size: 6px; }
-    .card a { font-size: 6px; }
+
+.form-shell {
+  max-width: 48rem;
 }

@@ -1,71 +1,54 @@
-<div class="row">
-  <div class="col-lg-6 col-lg-offset-3">
-    <div class="col-lg-5 col-lg-offset-3">
-      <h1 class="text-center">Contact List</h1>
-    </div>
-    <div class="row">
-      <div class="col-lg-3 col-lg-offset-4 clearfix">
-          <img src="http://www.corporalmente.com.br/wp-content/uploads/2013/10/profile_avatar_default.png" alt="Seth Frazier" class="img-responsive img-circle" />
+<main class="container py-5 form-shell">
+  <a href="#!/" class="link-secondary">← Regresar a contactos</a>
+  <h1 class="h2 mt-3 mb-4">Editar contacto</h1>
+
+  <div class="alert alert-dismissible fade show" role="alert"
+       ng-repeat="alert in alerts track by $index"
+       ng-class="'alert-' + alert.type">
+    {{ alert.msg }}
+    <button type="button" class="btn-close" aria-label="Cerrar"
+            ng-click="alerts.splice($index, 1)"></button>
+  </div>
+
+  <form name="contactForm" ng-submit="save(contact)" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="name">Nombre</label>
+      <input class="form-control" id="name" name="name" type="text"
+             ng-model="contact.name" autocomplete="name" required maxlength="120">
+      <div class="invalid-feedback d-block"
+           ng-if="contactForm.name.$touched && contactForm.name.$invalid">
+        Escribe el nombre del contacto.
       </div>
     </div>
-    <form autocomplete="off" role="form" name="crudOperations" novalidate
-      data-ng-submit="save(contact)">
-      <fieldset>
-        <legend>Edit an item</legend>
-        <input type="hidden" data-ng-model="contact._id" />
-        <div class="mb-3" data-ng-class="{'has-error': crudOperations.name.$invalid
-          && crudOperations.name.$dirty, 'has-success': crudOperations.name.$valid
-          && crudOperations.name.$dirty}">
-          <label for="name" class="form-label">Name:</label>
-          <input type="text" id="name" name="name" data-ng-model="contact.name"
-            class="form-control" placeholder="Your name"
-            data-ng-class="{empty: contact.name.length === 0
-              || contact.name.length === undefined}" placeholder="Your name" required/>
-          <div data-ng-if="crudOperations.name.$invalid && crudOperations.name.$dirty
-            && !crudOperations.name.$focused">
-            <p class="help-block">This field is required</p>
-          </div>
-        </div>
-        <div class="mb-3" data-ng-class="{'has-error': crudOperations.phone.$invalid
-          && crudOperations.phone.$dirty, 'has-success': crudOperations.phone.$valid
-          && crudOperations.phone.$dirty}">
-          <label for="phone" class="form-label">Phone:</label>
-          <input type="text" id="phone" name="phone" data-ng-model="contact.phone"
-            kp-mask='+99 (99) 9999-9999' kp-placeholder="+99 (99) 9999-9999"
-            data-ng-model="contact.phone" class="form-control"
-            data-ng-class="{empty: contact.phone.length === 0
-              || contact.phone.length === undefined}" required/>
-          <div data-ng-if="crudOperations.phone.$invalid && crudOperations.phone.$dirty
-            && !crudOperations.phone.$focused">
-            <p class="help-block">This field is required</p>
-          </div>
-        </div>
-        <div class="mb-3" data-ng-class="{'has-error': crudOperations.address.$invalid
-          && crudOperations.address.$dirty, 'has-success': crudOperations.address.$valid
-          && crudOperations.address.$dirty}">
-          <label for="address" class="form-label">Address:</label>
-          <textarea class="col-lg-12"
-            name="address" id="address" ng-model="contact.address" rows="5"
-            data-ng-class="{empty: contact.address.length === 0
-              || contact.address.length === undefined}" required></textarea>
-          <div data-ng-if="crudOperations.address.$invalid && crudOperations.address.$dirty
-            && !crudOperations.address.$focused">
-            <p class="help-block">This field is required</p>
-          </div>
-        </div>
-        <div class="form-group">
-          <div class="col-lg-12"
-            data-ng-if="crudOperations.$invalid && !crudOperations.data.$dirty">
-            <p>You shall not pass =/</p>
-            <p>You only can finish the operation if all fields required was populated correctly</p>
-          </div>
-            <input type="submit" value="UPDATE"
-              class="btn btn-primary clearfix"
-              data-ng-disabled="crudOperations.$invalid && !crudOperations.data.$dirty"/>
-            <a href="/" class="btn btn-danger">
-              CANCEL</a>
-        </div>
-      </fieldset>
-    </form>
-  </div>
-</div>
+
+    <div class="mb-3">
+      <label class="form-label" for="phone">Teléfono</label>
+      <input class="form-control" id="phone" name="phone" type="tel"
+             ng-model="contact.phone" autocomplete="tel" inputmode="tel"
+             required maxlength="40">
+      <div class="invalid-feedback d-block"
+           ng-if="contactForm.phone.$touched && contactForm.phone.$invalid">
+        Escribe el teléfono del contacto.
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label" for="address">Dirección</label>
+      <textarea class="form-control" id="address" name="address" rows="4"
+                ng-model="contact.address" autocomplete="street-address"
+                required maxlength="300"></textarea>
+      <div class="invalid-feedback d-block"
+           ng-if="contactForm.address.$touched && contactForm.address.$invalid">
+        Escribe la dirección del contacto.
+      </div>
+    </div>
+
+    <p class="form-text">La contraseña cifrada del contacto se conserva sin mostrarla.</p>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit" ng-disabled="contactForm.$invalid">
+        Guardar cambios
+      </button>
+      <a class="btn btn-outline-secondary" href="#!/">Cancelar</a>
+    </div>
+  </form>
+</main>

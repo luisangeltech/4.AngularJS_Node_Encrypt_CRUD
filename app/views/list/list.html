@@ -1,50 +1,55 @@
-
-<div class="row">
-    <div class="col-lg-6 col-lg-offset-3">
-        <div>
-            <h1 class="text-center">Contact List</h1>
-            <a class="btn btn-primary col-lg-12
-                col-md-12 col-sm-12 clearfix" href="/contacts/new">ADD NEW CONTACT</a>
-        </div>
-        <br/><br/>
-        <div class="alert alert-warning fade in"
-            data-ng-repeat="alert in alerts track by $index">
-            <button type="button" class="close" data-dismiss="alert" aria-hidden="true"
-                data-ng-click="closeAlertMessage($index)">×</button>
-            {{ alert.msg }}
-        </div>
-        <div>
-            <input type="search" name="search" id="search" placeholder="Search..."
-                data-ng-model="search" class="form-control" />
-        </div>
-        <br/>
-        <div class="box">
-            <div class="list-container" data-ng-if="filteredData.length > 0">
-                <ul data-ng-repeat="item in filteredData" class="contact-list bg-primary">
-                    <li class="contact-list">
-                        <div class="card">
-                            <span class="first-letter">{{item.name[0]}}</span>
-                            <img alt="{{item.name}}"
-                                src="http://www.corporalmente.com.br/wp-content/uploads/2013/10/profile_avatar_default.png" />
-                            <div class="list-info">
-                                <div class="list-info-name">
-                                    {{item.name}}
-                                </div>
-                                <ul>
-                                    <li><a href="/contacts/{{item._id}}/edit">✔ EDIT</a></li>
-                                    <li><a data-ng-click="delete(item._id);">✖ DELETE</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <pagination
-            ng-model="currentPage"
-            total-items="totalItems"
-            max-size="maxSize"
-            boundary-links="true">
-        </pagination>
+<main class="container py-5">
+  <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <p class="text-primary fw-semibold mb-1">Contactos</p>
+      <h1 class="h2 mb-0">Lista de contactos</h1>
     </div>
-</div>
+    <a class="btn btn-primary" href="#!/contacts/new">Agregar contacto</a>
+  </header>
+
+  <div class="alert alert-dismissible fade show" role="alert"
+       ng-repeat="alert in alerts track by $index"
+       ng-class="'alert-' + alert.type">
+    {{ alert.msg }}
+    <button type="button" class="btn-close" aria-label="Cerrar"
+            ng-click="alerts.splice($index, 1)"></button>
+  </div>
+
+  <label class="form-label" for="contact-search">Buscar por nombre</label>
+  <input class="form-control mb-4" id="contact-search" type="search"
+         ng-model="search" placeholder="Escribe un nombre" autocomplete="off">
+
+  <div class="row g-3" ng-if="filteredData.length">
+    <div class="col-12 col-md-6 col-lg-4" ng-repeat="item in filteredData track by item._id">
+      <article class="card h-100 shadow-sm">
+        <div class="card-body d-flex gap-3">
+          <img class="contact-avatar" src="/assets/images/contact-avatar.svg" alt="">
+          <div class="min-w-0">
+            <h2 class="h5 card-title text-break">{{ item.name }}</h2>
+            <p class="card-text mb-1">{{ item.phone }}</p>
+            <p class="card-text text-secondary">{{ item.address }}</p>
+          </div>
+        </div>
+        <footer class="card-footer bg-white d-flex gap-2">
+          <a class="btn btn-outline-primary btn-sm"
+             ng-href="#!/contacts/{{ item._id }}/edit">Editar</a>
+          <button class="btn btn-outline-danger btn-sm" type="button"
+                  ng-click="delete(item._id)">Eliminar</button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <p class="alert alert-light border" ng-if="!filteredData.length">
+    No hay contactos que coincidan con la búsqueda.
+  </p>
+
+  <nav class="d-flex align-items-center justify-content-center gap-3 mt-4"
+       aria-label="Paginación de contactos" ng-if="totalItems > numPerPage">
+    <button class="btn btn-outline-secondary" type="button"
+            ng-click="previousPage()" ng-disabled="currentPage <= 1">Anterior</button>
+    <span>Página {{ currentPage }} de {{ pageCount }}</span>
+    <button class="btn btn-outline-secondary" type="button"
+            ng-click="nextPage()" ng-disabled="currentPage >= pageCount">Siguiente</button>
+  </nav>
+</main>

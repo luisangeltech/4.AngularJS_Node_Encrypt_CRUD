@@ -1,57 +1,64 @@
+'use strict';
+
 angular.module('plunkerApp')
-.config(function ($cryptoProvider) {
-  var _key = '123456'
-  $cryptoProvider.setCryptographyKey(_key);
-})
-.factory('ContactsService', function (listContacts, $crypto) {
-    var _items = listContacts;
+  .factory('ContactsService', ['$q', 'listContacts', function ($q, listContacts) {
+    var items = angular.copy(listContacts);
+
+    function nextId() {
+      return items.reduce(function (maximum, item) {
+        return Math.max(maximum, item._id || 0);
+      }, 0) + 1;
+    }
 
     return {
-        encrypt: function (word) {
-          return $crypto.encrypt(word)
-        },
-        decrypt: function (word) {
-            return $crypto.decrypt(word)
-        },
-        setListItems: function(items) {
-          _items = items;
-          return this;
-        },
-        getListItems: function() {
-            return _items;
-        },
-        create: function (item) {
-          item._id = _items.length;
-          item.password = this.encrypt(item['password']);
-          _items.push(item);
-          console.log('_items: ', _items)
-          return _items;
-        },
-        update: function (item) {
-            _items = _items.map( function (element) {
-              if ( element._id === item._id){
-                element = item;
-              }
-              return element;
-            });
-            return _items;
-        },
-        delete: function(index) {
-          var db = this.getListItems();
-          var _id = db.filter( function (element, pos) {
-            if ( element._id === index) {
-              element.pos = pos;
-              return element;
-            }
-          });
-          if (_id.length > 0) {
-            var item = db.splice(_id[0].pos, 1);
-            if (typeof item[0] === 'object') {
-              this.setListItems(db);
-              return item[0];
-            }
-          }
+      encrypt: function (value) {
+        return $q.when(window.ContactCrypto.encrypt(value));
+      },
+      decrypt: function (value) {
+        return $q.when(window.ContactCrypto.decrypt(value));
+      },
+      getListItems: function () {
+        return items;
+      },
+      getById: function (id) {
+        return items.find(function (item) {
+          return item._id === id;
+        });
+      },
+      create: function (contact) {
+        var item = angular.copy(contact);
+
+        return this.encrypt(item.password).then(function (encryptedPassword) {
+          item._id = nextId();
+          item.password = encryptedPassword;
+          items.push(item);
+          return item;
+        });
+      },
+      update: function (contact) {
+        var index = items.findIndex(function (item) {
+          return item._id === contact._id;
+        });
+
+        if (index === -1) {
+          return $q.reject(new Error('No se encontró el contacto.'));
+        }
+
+        var item = angular.copy(contact);
+        item.password = items[index].password;
+        items[index] = item;
+        return $q.when(item);
+      },
+      delete: function (id) {
+        var index = items.findIndex(function (item) {
+          return item._id === id;
+        });
+
+        if (index === -1) {
           return false;
+        }
+
+        return items.splice(index, 1)[0];
       }
-    }
-})
+    };
+  }]);

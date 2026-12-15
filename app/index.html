@@ -1,28 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" ng-app="plunkerApp" ng-csp="no-unsafe-eval">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <script>document.write('<base href="' + document.location + '" />');</script>
-    <title>NodeJS & AngularJS CRUD</title>
-    <link rel="stylesheet" href="./views/list/style.css">
-    <link data-require="bootstrap-css@*" data-semver="3.3.1" rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-route/1.8.2/angular-route.js"></script>
-    <script data-require="ui-bootstrap@*" data-semver="0.12.1" src="http://angular-ui.github.io/bootstrap/ui-bootstrap-tpls-0.12.1.min.js"></script>
-    <script src="https://rawgit.com/willmendesneto/keepr/master/dist/keepr.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demostración de CRUD de contactos con AngularJS">
+  <title>Contactos | AngularJS CRUD</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/views/list/style.css">
+  <base href="/">
 </head>
+<body>
+  <div ng-view></div>
 
-<body ng-app="plunkerApp">
-    <div ng-view=""></div>
-    <script src="app.js"></script>
-    <script src="config/directives.js"></script>
-    <script src="controllers/controller.js"></script>
-    <script src="services/service.js"></script>
-    <script src="assets/js/aes.js"></script>
-    <script src="assets/js/crypto.js"></script>
+  <script src="/vendor/angular/angular.js"></script>
+  <script src="/vendor/angular/angular-route.js"></script>
+  <script src="/app.js"></script>
+  <script src="/config/contacts.js"></script>
+  <script src="/assets/js/crypto.js"></script>
+  <script src="/services/service.js"></script>
+  <script src="/controllers/controller.js"></script>
 </body>
 </html>
